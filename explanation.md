@@ -1,0 +1,7 @@
+# Image Labeling Web App – How It Works and Deployment Guide
+
+This web application allows users to upload an image from their browser, which is then analyzed using the **Google Cloud Vision API** to detect and label objects within the image. The frontend consists of a simple HTML form served from the `public` directory, allowing users to select and submit an image.
+
+On the backend, a **Node.js** server using **Express** handles the form submission at the `/upload` route. Uploaded images are temporarily stored using `multer` in the `/tmp/` directory, as required by Google App Engine’s filesystem limitations. The image is then passed to the Google Cloud Vision API, which returns descriptive labels along with confidence scores. These results are processed and rendered into an HTML response displaying each label alongside a **progress bar** that visually represents the confidence score. Once the image is processed, the temporary file is deleted to conserve space.
+
+To deploy the application, the necessary APIs (App Engine and Vision API) must be enabled in **Google Cloud**. An `app.yaml` configuration file specifies the runtime and routing for deployment. The application is deployed using `gcloud app deploy`, and it runs on **Google App Engine’s flexible environment**, serving traffic on a public URL. Proper IAM permissions must be granted to allow the App Engine service account to access the Vision API.
